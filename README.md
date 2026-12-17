@@ -214,3 +214,5 @@ Jenkinsfile memvalidasi Python, Compose, dan unit test sebelum build/deploy. Web
 - Link draf hanya divalidasi sebagai URL HTTP/HTTPS; aplikasi tidak memverifikasi izin akses pada layanan penyimpanan eksternal.
 - Login demo memakai session cookie Flask. Terapkan HTTPS dan `COOKIE_SECURE=true` saat deployment melalui HTTPS.
 - Konflik jadwal antar mahasiswa belum dicegah karena panduan topik ini tidak menetapkan mekanisme kalender atau aturan eksklusivitas slot dosen.
+
+Webhook CI/CD test - 17 December 2026
