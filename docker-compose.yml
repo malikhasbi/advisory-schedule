@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DB_PATH: /var/lib/advisory/data/advisory.db
+      APP_TIMEZONE: Asia/Jakarta
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      STUDENT_EMAIL: ${STUDENT_EMAIL:-student@example.test}
+      STUDENT_PASSWORD: ${STUDENT_PASSWORD:?Set STUDENT_PASSWORD in .env}
+      STUDENT_NAME: ${STUDENT_NAME:-Mahasiswa Demo}
+      STUDENT_NIM: ${STUDENT_NIM:-0000000000}
+      LECTURER_EMAIL: ${LECTURER_EMAIL:-lecturer@example.test}
+      LECTURER_PASSWORD: ${LECTURER_PASSWORD:?Set LECTURER_PASSWORD in .env}
+      LECTURER_NAME: ${LECTURER_NAME:-Dosen Demo}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    volumes:
+      - advisory-schedule-data:/var/lib/advisory/data
+    networks:
+      - app-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: unless-stopped
+
+volumes:
+  advisory-schedule-data:
+    name: advisory-schedule-data
+
+networks:
+  app-net:
+    driver: bridge

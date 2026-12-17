@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12345a"><title>Advisory — Bimbingan Tugas Akhir</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <section class="login-card">
+      <div class="brand-mark">A</div>
+      <p class="eyebrow">PORTAL AKADEMIK</p>
+      <h1>Advisory</h1><p class="muted">Penjadwalan Bimbingan Tugas Akhir</p>
+      <form id="loginForm" class="stack">
+        <label>Email<input id="loginEmail" type="email" autocomplete="username" required placeholder="nama@kampus.ac.id"></label>
+        <label>Kata sandi<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"></label>
+        <button class="btn primary full" type="submit">Masuk ke aplikasi</button>
+        <p id="loginError" class="form-error" role="alert"></p>
+      </form>
+      <p class="login-foot">Aplikasi demonstrasi akademik · Gunakan akun dari konfigurasi .env</p>
+    </section>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">A</div><div><strong>Advisory</strong><small>Academic Portal</small></div></div>
+      <div class="side-label">MENU UTAMA</div>
+      <button class="nav-item active" id="navDashboard"><span>▦</span> Dashboard</button>
+      <div class="sidebar-bottom"><div class="avatar" id="sideAvatar">U</div><div class="user-mini"><strong id="sideName">Pengguna</strong><small id="sideRole">Pengguna</small></div><button class="icon-btn" id="logoutBtn" title="Keluar" aria-label="Keluar">↪</button></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow" id="roleEyebrow">RUANG AKADEMIK</p><h2 id="pageTitle">Dashboard</h2></div><div class="top-user"><span class="online-dot"></span><span id="topName">Pengguna</span></div></header>
+      <section class="welcome-row"><div><h3 id="welcomeTitle">Selamat datang</h3><p id="welcomeText" class="muted">Pantau proses bimbingan tugas akhir Anda.</p></div><button id="newAppointmentBtn" class="btn primary">＋ Buat pengajuan</button></section>
+      <section class="stats-grid" id="statsGrid">
+        <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>Total pengajuan</small><strong id="statTotal">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon amber">◷</span><div><small>Menunggu respons</small><strong id="statPending">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Disetujui</small><strong id="statApproved">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon violet">↻</span><div><small>Perlu revisi</small><strong id="statRevision">0</strong></div></article>
+      </section>
+      <section class="panel" id="appointmentsPanel">
+        <div class="panel-head"><div><h3 id="listTitle">Daftar pengajuan bimbingan</h3><p class="muted" id="listSubtitle">Pantau status dan respons dosen pembimbing.</p></div><button class="btn subtle" id="refreshBtn">↻ Perbarui</button></div>
+        <div class="filter-row"><input id="searchInput" type="search" placeholder="Cari nama, NIM, bab, atau dosen..."><select id="statusFilter" aria-label="Filter status"><option value="all">Semua status</option><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="revision_requested">Perlu revisi</option></select></div>
+        <div id="appointmentsList" class="appointments-list"><div class="empty-state">Memuat data...</div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="appointmentDialog" class="modal">
+    <form id="appointmentForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">FORMULIR MAHASISWA</p><h3>Pengajuan bimbingan baru</h3><p class="muted">Lengkapi informasi konsultasi dan tautan draf TA.</p></div><button type="button" class="icon-btn close-dialog" aria-label="Tutup">×</button></div>
+      <div class="form-grid">
+        <label class="span-2">Nama dosen pembimbing<input id="supervisorName" maxlength="120" required placeholder="Dr. Nama Dosen, S.T., M.T."></label>
+        <label>Bab yang dikonsultasikan<select id="chapter" required><option value="">Pilih bab</option><option>Proposal</option><option>Bab 1</option><option>Bab 2</option><option>Bab 3</option><option>Bab 4</option><option>Bab 5</option><option>Lainnya</option></select></label>
+        <label>Tanggal konsultasi<input id="requestedDate" type="date" required></label>
+        <label>Waktu konsultasi<input id="requestedTime" type="time" required></label>
+        <label class="span-2">Tautan draf TA<input id="draftUrl" type="url" required placeholder="https://drive.google.com/..."><small class="field-hint">Pastikan dosen pembimbing memiliki izin untuk membuka tautan.</small></label>
+        <label class="span-2">Keterangan tambahan (opsional)<textarea id="notes" rows="3" maxlength="1000" placeholder="Tuliskan hal yang ingin dikonsultasikan..."></textarea></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn subtle close-dialog">Batal</button><button type="submit" class="btn primary">Kirim pengajuan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal wide-modal"><div id="detailContent"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/app.js" defer></script>
+</body></html>
