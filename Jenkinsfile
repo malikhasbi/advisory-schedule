@@ -75,7 +75,7 @@ pipeline {
             }
         }
 
-        stage('Health Check') {
+        stage('Health Check Verification') {
             steps {
                 sh '''
                     set -eu
@@ -83,13 +83,12 @@ pipeline {
                     attempt=1
 
                     while [ "$attempt" -le 20 ]; do
-                        if python3 -c '
+                        if curl -fsS http://host.docker.internal:8090/health |
+                            python3 -c '
 import json
-import urllib.request
+import sys
 
-url = "http://host.docker.internal:8090/health"
-response = urllib.request.urlopen(url, timeout=5)
-data = json.loads(response.read().decode())
+data = json.load(sys.stdin)
 
 assert data.get("status") == "ok", data
 assert data.get("database") == "ok", data
