@@ -3,7 +3,9 @@ import tempfile
 import unittest
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend")))
+sys.path.insert(
+    0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend"))
+)
 
 TEST_DIR = tempfile.TemporaryDirectory()
 os.environ["DB_PATH"] = os.path.join(TEST_DIR.name, "test.db")
@@ -29,20 +31,25 @@ class AppointmentApiTests(unittest.TestCase):
         self.client = app.test_client()
         with app.app_context():
             from app import db
+
             with db() as conn:
                 conn.execute("DELETE FROM feedback_history")
                 conn.execute("DELETE FROM appointments")
 
     def login(self, role="student"):
         lecturer = role == "lecturer"
-        response = self.client.post("/login", json={
-            "email": "lecturer@test.local" if lecturer else "student@test.local",
-            "password": "LecturerTest123!" if lecturer else "StudentTest123!",
-        })
+        response = self.client.post(
+            "/login",
+            json={
+                "email": "lecturer@test.local" if lecturer else "student@test.local",
+                "password": "LecturerTest123!" if lecturer else "StudentTest123!",
+            },
+        )
         self.assertEqual(response.status_code, 200)
 
     def payload(self):
         from datetime import date, timedelta
+
         return {
             "supervisor_name": "Dosen Pembimbing Uji",
             "chapter": "Bab 1",
@@ -67,7 +74,8 @@ class AppointmentApiTests(unittest.TestCase):
 
     def test_invalid_draft_url_rejected(self):
         self.login()
-        payload = self.payload(); payload["draft_url"] = "javascript:alert(1)"
+        payload = self.payload()
+        payload["draft_url"] = "javascript:alert(1)"
         response = self.client.post("/appointments", json=payload)
         self.assertEqual(response.status_code, 400)
 
@@ -77,7 +85,13 @@ class AppointmentApiTests(unittest.TestCase):
         appointment_id = created.json["appointment"]["id"]
         self.client.post("/logout", json={})
         self.login("lecturer")
-        response = self.client.put(f"/appointments/{appointment_id}/feedback", json={"decision":"revision_requested", "feedback":"Perjelas rumusan masalah."})
+        response = self.client.put(
+            f"/appointments/{appointment_id}/feedback",
+            json={
+                "decision": "revision_requested",
+                "feedback": "Perjelas rumusan masalah.",
+            },
+        )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["appointment"]["status"], "revision_requested")
         self.assertEqual(len(response.json["appointment"]["feedback_history"]), 1)
@@ -88,7 +102,10 @@ class AppointmentApiTests(unittest.TestCase):
         appointment_id = created.json["appointment"]["id"]
         self.client.post("/logout", json={})
         self.login("lecturer")
-        self.client.put(f"/appointments/{appointment_id}/feedback", json={"decision":"approved", "feedback":"Jadwal disetujui."})
+        self.client.put(
+            f"/appointments/{appointment_id}/feedback",
+            json={"decision": "approved", "feedback": "Jadwal disetujui."},
+        )
         self.client.post("/logout", json={})
         self.login()
         response = self.client.delete(f"/appointments/{appointment_id}")
@@ -104,13 +121,51 @@ class AppointmentApiTests(unittest.TestCase):
 
     def test_unknown_appointment(self):
         self.login("lecturer")
-        response = self.client.put("/appointments/99999/feedback", json={"decision":"approved", "feedback":"OK"})
+        response = self.client.put(
+            "/appointments/99999/feedback",
+            json={"decision": "approved", "feedback": "OK"},
+        )
         self.assertEqual(response.status_code, 404)
 
     def test_student_cannot_send_feedback(self):
         self.login()
-        response = self.client.put("/appointments/1/feedback", json={"decision":"approved"})
+        response = self.client.put(
+            "/appointments/1/feedback", json={"decision": "approved"}
+        )
         self.assertEqual(response.status_code, 403)
+
+    def test_student_cannot_delete_another_students_appointment(self):
+        self.login()
+        created = self.client.post("/appointments", json=self.payload())
+        appointment_id = created.json["appointment"]["id"]
+
+        from app import db
+
+        with app.app_context():
+            with db() as conn:
+                conn.execute(
+                    "UPDATE appointments SET student_email=? WHERE id=?",
+                    ("other-student@test.local", appointment_id),
+                )
+
+        response = self.client.delete(f"/appointments/{appointment_id}")
+        self.assertEqual(response.status_code, 403)
+
+    def test_invalid_feedback_decision_rejected(self):
+        self.login("lecturer")
+        response = self.client.put(
+            "/appointments/1/feedback",
+            json={"decision": "rejected", "feedback": "Tidak disetujui."},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_revision_feedback_required(self):
+        self.login("lecturer")
+        response = self.client.put(
+            "/appointments/1/feedback",
+            json={"decision": "revision_requested", "feedback": ""},
+        )
+        self.assertEqual(response.status_code, 400)
 
 
 if __name__ == "__main__":
