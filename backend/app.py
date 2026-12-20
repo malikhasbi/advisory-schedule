@@ -25,18 +25,25 @@ app.config.update(
 
 STUDENT_ACCOUNT = {
     "email": os.getenv("STUDENT_EMAIL", "student@example.test").strip().lower(),
-    "password_hash": generate_password_hash(os.getenv("STUDENT_PASSWORD", "StudentDemo123!")),
+    "password_hash": generate_password_hash(
+        os.getenv("STUDENT_PASSWORD", "StudentDemo123!")
+    ),
     "name": os.getenv("STUDENT_NAME", "Mahasiswa Demo"),
     "nim": os.getenv("STUDENT_NIM", "0000000000"),
     "role": "student",
 }
 LECTURER_ACCOUNT = {
     "email": os.getenv("LECTURER_EMAIL", "lecturer@example.test").strip().lower(),
-    "password_hash": generate_password_hash(os.getenv("LECTURER_PASSWORD", "LecturerDemo123!")),
+    "password_hash": generate_password_hash(
+        os.getenv("LECTURER_PASSWORD", "LecturerDemo123!")
+    ),
     "name": os.getenv("LECTURER_NAME", "Dosen Demo"),
     "role": "lecturer",
 }
-ACCOUNTS = {STUDENT_ACCOUNT["email"]: STUDENT_ACCOUNT, LECTURER_ACCOUNT["email"]: LECTURER_ACCOUNT}
+ACCOUNTS = {
+    STUDENT_ACCOUNT["email"]: STUDENT_ACCOUNT,
+    LECTURER_ACCOUNT["email"]: LECTURER_ACCOUNT,
+}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS appointments (
@@ -112,7 +119,11 @@ def add_container_header(response):
     response.headers["X-Handled-By"] = container_id
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    response.headers["Cache-Control"] = "no-store" if request.path.startswith(("/appointments", "/login", "/me")) else "no-cache"
+    response.headers["Cache-Control"] = (
+        "no-store"
+        if request.path.startswith(("/appointments", "/login", "/me"))
+        else "no-cache"
+    )
     return response
 
 
@@ -134,7 +145,9 @@ def require_role(*roles):
             if user.get("role") not in roles:
                 return error("Anda tidak memiliki hak akses untuk tindakan ini.", 403)
             return fn(*args, **kwargs)
+
         return wrapper
+
     return decorator
 
 
@@ -154,7 +167,11 @@ def valid_text(value, field, max_length, required=True):
 def valid_draft_url(value):
     value = valid_text(value, "Tautan draf", 2048)
     parsed = urlparse(value)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc or not re.match(r"^[A-Za-z0-9.-]+(?::\d+)?$", parsed.netloc):
+    if (
+        parsed.scheme not in ("http", "https")
+        or not parsed.netloc
+        or not re.match(r"^[A-Za-z0-9.-]+(?::\d+)?$", parsed.netloc)
+    ):
         raise ValueError("Tautan draf harus berupa URL HTTP atau HTTPS yang valid.")
     return value
 
@@ -177,7 +194,13 @@ def health():
     try:
         with db() as conn:
             conn.execute("SELECT 1").fetchone()
-        return jsonify({"status": "ok", "database": "ok", "container_id": os.getenv("HOSTNAME") or socket.gethostname()}), 200
+        return jsonify(
+            {
+                "status": "ok",
+                "database": "ok",
+                "container_id": os.getenv("HOSTNAME") or socket.gethostname(),
+            }
+        ), 200
     except sqlite3.Error:
         return error("Database tidak tersedia.", 503)
 
@@ -192,7 +215,11 @@ def login():
     email = str(data.get("email", "")).strip().lower()
     password = data.get("password", "")
     account = ACCOUNTS.get(email)
-    if not account or not isinstance(password, str) or not check_password_hash(account["password_hash"], password):
+    if (
+        not account
+        or not isinstance(password, str)
+        or not check_password_hash(account["password_hash"], password)
+    ):
         return error("Email atau kata sandi tidak sesuai.", 401)
     session.clear()
     session.permanent = True
@@ -222,10 +249,17 @@ def list_appointments():
     user = current_user()
     with db() as conn:
         if user["role"] == "student":
-            rows = conn.execute("SELECT * FROM appointments WHERE student_email=? ORDER BY created_at DESC", (user["email"],)).fetchall()
+            rows = conn.execute(
+                "SELECT * FROM appointments WHERE student_email=? ORDER BY created_at DESC",
+                (user["email"],),
+            ).fetchall()
         else:
-            rows = conn.execute("SELECT * FROM appointments ORDER BY created_at DESC").fetchall()
-        result = [serialize_appointment(row, get_history(conn, row["id"])) for row in rows]
+            rows = conn.execute(
+                "SELECT * FROM appointments ORDER BY created_at DESC"
+            ).fetchall()
+        result = [
+            serialize_appointment(row, get_history(conn, row["id"])) for row in rows
+        ]
     return jsonify({"appointments": result, "count": len(result)}), 200
 
 
@@ -238,16 +272,22 @@ def create_appointment():
     if not isinstance(data, dict):
         return error("Body JSON tidak valid.", 400)
     try:
-        supervisor = valid_text(data.get("supervisor_name"), "Nama dosen pembimbing", 120)
+        supervisor = valid_text(
+            data.get("supervisor_name"), "Nama dosen pembimbing", 120
+        )
         chapter = valid_text(data.get("chapter"), "Bab TA", 40)
         if chapter not in {f"Bab {n}" for n in range(1, 6)} | {"Proposal", "Lainnya"}:
             raise ValueError("Bab TA harus Proposal, Bab 1–5, atau Lainnya.")
-        requested_date = valid_text(data.get("requested_date"), "Tanggal konsultasi", 10)
+        requested_date = valid_text(
+            data.get("requested_date"), "Tanggal konsultasi", 10
+        )
         try:
             parsed_date = date.fromisoformat(requested_date)
         except ValueError:
             raise ValueError("Tanggal harus menggunakan format YYYY-MM-DD.")
-        local_today = datetime.now(ZoneInfo(os.getenv("APP_TIMEZONE", "Asia/Jakarta"))).date()
+        local_today = datetime.now(
+            ZoneInfo(os.getenv("APP_TIMEZONE", "Asia/Jakarta"))
+        ).date()
         if parsed_date < local_today:
             raise ValueError("Tanggal konsultasi tidak boleh berada di masa lalu.")
         requested_time = valid_text(data.get("requested_time"), "Waktu konsultasi", 5)
@@ -267,10 +307,29 @@ def create_appointment():
             """INSERT INTO appointments
             (student_name, student_nim, student_email, supervisor_name, chapter, requested_date, requested_time, draft_url, notes, status, feedback, created_at, updated_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', '', ?, ?)""",
-            (user["name"], user["nim"], user["email"], supervisor, chapter, requested_date, requested_time, draft_url, notes, timestamp, timestamp),
+            (
+                user["name"],
+                user["nim"],
+                user["email"],
+                supervisor,
+                chapter,
+                requested_date,
+                requested_time,
+                draft_url,
+                notes,
+                timestamp,
+                timestamp,
+            ),
         )
-        row = conn.execute("SELECT * FROM appointments WHERE id=?", (cursor.lastrowid,)).fetchone()
-    return jsonify({"message": "Pengajuan bimbingan berhasil dibuat.", "appointment": serialize_appointment(row)}), 201
+        row = conn.execute(
+            "SELECT * FROM appointments WHERE id=?", (cursor.lastrowid,)
+        ).fetchone()
+    return jsonify(
+        {
+            "message": "Pengajuan bimbingan berhasil dibuat.",
+            "appointment": serialize_appointment(row),
+        }
+    ), 201
 
 
 @app.put("/appointments/<int:appointment_id>/feedback")
@@ -285,7 +344,12 @@ def update_feedback(appointment_id):
     if decision not in ("approved", "revision_requested"):
         return error("decision harus approved atau revision_requested.", 400)
     try:
-        feedback = valid_text(data.get("feedback", ""), "Catatan dosen", 2000, required=(decision == "revision_requested"))
+        feedback = valid_text(
+            data.get("feedback", ""),
+            "Catatan dosen",
+            2000,
+            required=(decision == "revision_requested"),
+        )
     except ValueError as exc:
         return error(str(exc), 400)
 
@@ -293,7 +357,9 @@ def update_feedback(appointment_id):
     timestamp = now_iso()
     with db() as conn:
         conn.execute("BEGIN IMMEDIATE")
-        row = conn.execute("SELECT * FROM appointments WHERE id=?", (appointment_id,)).fetchone()
+        row = conn.execute(
+            "SELECT * FROM appointments WHERE id=?", (appointment_id,)
+        ).fetchone()
         if not row:
             conn.rollback()
             return error("Pengajuan bimbingan tidak ditemukan.", 404)
@@ -303,11 +369,140 @@ def update_feedback(appointment_id):
         )
         conn.execute(
             "INSERT INTO feedback_history (appointment_id, lecturer_email, lecturer_name, decision, feedback, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-            (appointment_id, user["email"], user["name"], decision, feedback, timestamp),
+            (
+                appointment_id,
+                user["email"],
+                user["name"],
+                decision,
+                feedback,
+                timestamp,
+            ),
         )
-        updated = conn.execute("SELECT * FROM appointments WHERE id=?", (appointment_id,)).fetchone()
+        updated = conn.execute(
+            "SELECT * FROM appointments WHERE id=?", (appointment_id,)
+        ).fetchone()
         history = get_history(conn, appointment_id)
-    return jsonify({"message": "Respons dosen berhasil disimpan.", "appointment": serialize_appointment(updated, history)}), 200
+    return jsonify(
+        {
+            "message": "Respons dosen berhasil disimpan.",
+            "appointment": serialize_appointment(updated, history),
+        }
+    ), 200
+
+
+@app.patch("/appointments/<int:appointment_id>/feedback")
+@require_role("lecturer")
+def patch_feedback(appointment_id):
+    if not request.is_json:
+        return error("Content-Type harus application/json.", 400)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return error("Body JSON tidak valid.", 400)
+
+    if not data or not set(data).issubset({"decision", "feedback"}):
+        return error("PATCH harus berisi decision dan/atau feedback yang valid.", 400)
+
+    user = current_user()
+    timestamp = now_iso()
+
+    with db() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+
+        row = conn.execute(
+            "SELECT * FROM appointments WHERE id=?",
+            (appointment_id,),
+        ).fetchone()
+
+        if not row:
+            conn.rollback()
+            return error("Pengajuan bimbingan tidak ditemukan.", 404)
+
+        decision = row["status"]
+        feedback = row["feedback"]
+
+        if "decision" in data:
+            decision = data["decision"]
+            if decision not in ("approved", "revision_requested"):
+                conn.rollback()
+                return error(
+                    "decision harus approved atau revision_requested.",
+                    400,
+                )
+
+        if "feedback" in data:
+            try:
+                feedback = valid_text(
+                    data["feedback"],
+                    "Catatan dosen",
+                    2000,
+                    required=(decision == "revision_requested"),
+                )
+            except ValueError as exc:
+                conn.rollback()
+                return error(str(exc), 400)
+
+        # Status pending belum boleh memiliki feedback_history.
+        # Dosen harus menetapkan keputusan sebelum mengubah catatan.
+        if "feedback" in data and "decision" not in data and row["status"] == "pending":
+            conn.rollback()
+            return error(
+                "Tetapkan keputusan dosen sebelum memperbarui catatan.",
+                400,
+            )
+
+        if decision == "revision_requested" and not feedback:
+            conn.rollback()
+            return error(
+                "Catatan wajib diisi untuk permintaan revisi.",
+                400,
+            )
+
+        conn.execute(
+            """
+            UPDATE appointments
+            SET status=?, feedback=?, responded_at=?, updated_at=?
+            WHERE id=?
+            """,
+            (
+                decision,
+                feedback,
+                timestamp,
+                timestamp,
+                appointment_id,
+            ),
+        )
+
+        conn.execute(
+            """
+            INSERT INTO feedback_history
+            (appointment_id, lecturer_email, lecturer_name,
+             decision, feedback, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                appointment_id,
+                user["email"],
+                user["name"],
+                decision,
+                feedback,
+                timestamp,
+            ),
+        )
+
+        updated = conn.execute(
+            "SELECT * FROM appointments WHERE id=?",
+            (appointment_id,),
+        ).fetchone()
+
+        history = get_history(conn, appointment_id)
+
+    return jsonify(
+        {
+            "message": "Respons dosen berhasil diperbarui.",
+            "appointment": serialize_appointment(updated, history),
+        }
+    ), 200
 
 
 @app.delete("/appointments/<int:appointment_id>")
@@ -316,7 +511,9 @@ def delete_appointment(appointment_id):
     user = current_user()
     with db() as conn:
         conn.execute("BEGIN IMMEDIATE")
-        row = conn.execute("SELECT * FROM appointments WHERE id=?", (appointment_id,)).fetchone()
+        row = conn.execute(
+            "SELECT * FROM appointments WHERE id=?", (appointment_id,)
+        ).fetchone()
         if not row:
             conn.rollback()
             return error("Pengajuan bimbingan tidak ditemukan.", 404)
@@ -325,7 +522,9 @@ def delete_appointment(appointment_id):
             return error("Anda hanya dapat menghapus pengajuan milik sendiri.", 403)
         if row["status"] != "pending":
             conn.rollback()
-            return error("Pengajuan yang sudah direspons dosen tidak dapat dihapus.", 409)
+            return error(
+                "Pengajuan yang sudah direspons dosen tidak dapat dihapus.", 409
+            )
         conn.execute("DELETE FROM appointments WHERE id=?", (appointment_id,))
     return jsonify({"message": "Pengajuan berhasil dihapus."}), 200
 
