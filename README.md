@@ -361,7 +361,9 @@ Aplikasi menggunakan arsitektur multi-container dengan pemisahan fungsi frontend
 
 ### 7.1 Diagram Arsitektur
 
-![diagram arsitektur](image/diagram.jpeg)
+<p align="center">
+  <img src="image/diagram.jpeg" alt="diagram arsitektur" width="600" />
+</p>
 
 ### 7.2 Nginx Reverse Proxy
 
@@ -748,6 +750,9 @@ Add PATCH feedback endpoint and tests
 ```
 
 Hasil eksekusi Jenkins:
+<p align="center">
+  <img src="image/pipeline_consol.png" alt="consol hasil pipeline" width="600" />
+</p>
 
 | Tahap | Hasil |
 |---|---|
