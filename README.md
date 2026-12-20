@@ -361,43 +361,7 @@ Aplikasi menggunakan arsitektur multi-container dengan pemisahan fungsi frontend
 
 ### 7.1 Diagram Arsitektur
 
-```text
-                  USER / WEB BROWSER
-                          |
-                          |
-                    HTTP Request
-                          |
-                          v
-              +----------------------+
-              |        NGINX         |
-              | Reverse Proxy        |
-              | Round Robin LB       |
-              | Static Frontend      |
-              +----------------------+
-                          |
-                  Custom Bridge
-                     Network
-                          |
-              +-----------+-----------+
-              |                       |
-              v                       v
-     +----------------+      +----------------+
-     |   Backend 1    |      |   Backend 2    |
-     | Flask +        |      | Flask +        |
-     | Gunicorn       |      | Gunicorn       |
-     +----------------+      +----------------+
-              |                       |
-              +-----------+-----------+
-                          |
-                          v
-               +----------------------+
-               |     SQLite DB        |
-               |                      |
-               |  Docker Named Volume |
-               | advisory-schedule-   |
-               | data                 |
-               +----------------------+
-```
+![diagram arsitektur](image/diagram.jpeg)
 
 ### 7.2 Nginx Reverse Proxy
 
@@ -880,6 +844,6 @@ main
 
 | No. | Nama Anggota | NIM | Tanggung Jawab |
 |---|---|---|---|
-| 1 | [Nama Anggota 1] | [NIM] | - |
-| 2 | [Nama Anggota 2] | [NIM] | - |
-| 3 | [Nama Anggota 3] | [NIM] | - |
+| 1 |  Rusda Ulva | 101012300162 | - |
+| 2 | Eirene Kezia | 101012300168 | - |
+| 3 | Muhamad Malik Hasbiya | 101012300387 | - |
