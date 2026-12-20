@@ -851,7 +851,7 @@ main
 
 <p align="center">
   <a href="https://drive.google.com/file/d/1a9CtB9AKdR1WZDpNdGS66lZc5pHQhOmo/view?usp=sharing" target="_blank">
-    <img src="https://drive.google.com/file/d/1a9CtB9AKdR1WZDpNdGS66lZc5pHQhOmo/view?usp=sharing" alt="Tonton Video Demo" width="500" />
+    <img src="image/image.png" alt="Tonton Video Demo" width="500" />
   </a>
 </p>
 
