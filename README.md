@@ -362,7 +362,7 @@ Aplikasi menggunakan arsitektur multi-container dengan pemisahan fungsi frontend
 ### 7.1 Diagram Arsitektur
 
 <p align="center">
-  <img src="image/diagram.jpeg" alt="diagram arsitektur" width="600" />
+  <img src="image/diagram.jpeg" alt="diagram arsitektur" width="400" />
 </p>
 
 ### 7.2 Nginx Reverse Proxy
@@ -843,7 +843,17 @@ main
 
 ---
 
-## 16. Identitas Kelompok
+## 16. Video Demo
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/1a9CtB9AKdR1WZDpNdGS66lZc5pHQhOmo/view?usp=sharing" target="_blank">
+    <img src="https://drive.google.com/file/d/1a9CtB9AKdR1WZDpNdGS66lZc5pHQhOmo/view?usp=sharing" alt="Tonton Video Demo" width="500" />
+  </a>
+</p>
+
+---
+
+## 17. Identitas Kelompok
 
 **Topik:** Nomor 7 — Advisory / Penjadwalan Bimbingan Tugas Akhir
 
