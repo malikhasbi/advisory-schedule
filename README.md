@@ -628,6 +628,21 @@ Sesuaikan port `8080` jika menggunakan `APP_PORT` yang berbeda.
 
 ### 10.4 Hasil Pengujian Load Testing
 
+<table>
+  <tr>
+    <td align="center">
+      <img src="image/HasilBenchmark1Backend.png" width="400" alt="Gambar 1" />
+      <br />
+      <sub><b>Tampilan 1:</b> Hasil Benchmark 1 Backend</sub>
+    </td>
+    <td align="center">
+      <img src="image/HasilBenchmark3Backend.png" width="400" alt="Gambar 2" />
+      <br />
+      <sub><b>Tampilan 2:</b> Hasil Benchmark 3 Backend</sub>
+    </td>
+  </tr>
+</table>
+
 Pengujian dilakukan menggunakan Grafana k6 dengan skenario beban yang sama pada kedua konfigurasi:
 
 - 10 Virtual Users selama 30 detik.
