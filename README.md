@@ -1,6 +1,6 @@
 ## Kelompok E
 
-**Topik:** Nomor 7 — Advisory / Penjadwalan Bimbingan Tugas Akhir
+**Topik:** Nomor 7 — Advisory / Penjadwalan Bimbingan Tugas Akhirh
 
 ## Pembagian Peran Anggota Kelompok
 
