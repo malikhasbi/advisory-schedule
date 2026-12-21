@@ -1,4 +1,4 @@
-## Kelompook E
+## Kelompok E
 
 **Topik:** Nomor 7 — Advisory / Penjadwalan Bimbingan Tugas Akhir
 
