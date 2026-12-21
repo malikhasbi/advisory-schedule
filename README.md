@@ -626,37 +626,38 @@ Pastikan environment variable `STUDENT_PASSWORD` sudah diatur sesuai konfigurasi
 
 Sesuaikan port `8080` jika menggunakan `APP_PORT` yang berbeda.
 
-### 10.4 Hasil Pengujian
+### 10.4 Hasil Pengujian Load Testing
 
-Pengujian dilakukan dengan konfigurasi satu dan dua backend replica.
+Pengujian dilakukan menggunakan Grafana k6 dengan skenario beban yang sama pada kedua konfigurasi:
 
-| Parameter | 1 Backend | 2 Backend |
+- 10 Virtual Users selama 30 detik.
+- 30 Virtual Users selama 60 detik.
+- 50 Virtual Users selama 30 detik.
+- Ramp-down menuju 0 Virtual Users selama 30 detik.
+- Endpoint: `GET /appointments`.
+- Total durasi: 150 detik.
+
+| Parameter | 1 Backend | 3 Backend |
 |---|---:|---:|
-| HTTP Requests | 3263 | 3262 |
-| Request per Second | 21.68 req/s | 21.66 req/s |
-| Average Response Time | 8.68 ms | 8.83 ms |
-| Median Response Time | 8.72 ms | 8.93 ms |
-| p90 Response Time | 12.32 ms | 12.19 ms |
-| p95 Response Time | 14.06 ms | 13.87 ms |
-| Maximum Response Time | 117.95 ms | 80.52 ms |
+| HTTP Requests | 3.267 | 3.264 |
+| Requests per Second (RPS) | 21,73 req/s | 21,68 req/s |
+| Average Response Time | 7,64 ms | 8,39 ms |
+| Median Response Time | 6,85 ms | 7,72 ms |
+| p90 Response Time | 11,77 ms | 12,59 ms |
+| p95 Response Time | 14,38 ms | 15,22 ms |
+| Maximum Response Time | 96,30 ms | 96,10 ms |
 | Failed Requests | 0% | 0% |
-| Threshold | Passed | Passed |
+| Checks Success Rate | 100% | 100% |
+| Threshold p95 < 300 ms | Passed | Passed |
+| Threshold Failed Requests < 1% | Passed | Passed |
 
 ### 10.5 Analisis Hasil
 
-Berdasarkan hasil pengujian:
+Berdasarkan hasil pengujian, konfigurasi 1 backend menghasilkan throughput sebesar 21,73 req/s, sedangkan konfigurasi 3 backend menghasilkan 21,68 req/s. Penambahan replika belum memberikan peningkatan throughput yang signifikan pada skenario pengujian ini.
 
-1. Kedua konfigurasi berhasil menangani seluruh request tanpa request gagal.
-2. Throughput relatif sama, yaitu sekitar 21,6 request per detik.
-3. Konfigurasi dua backend menghasilkan p95 sebesar 13,87 ms, sedikit lebih rendah dibandingkan satu backend sebesar 14,06 ms.
-4. Average response time pada dua backend sedikit lebih tinggi.
-5. Maximum response time pada dua backend lebih rendah pada pengujian ini.
+Response time p95 pada konfigurasi 1 backend adalah 14,38 ms, sedangkan pada konfigurasi 3 backend adalah 15,22 ms. Kedua konfigurasi memenuhi threshold yang ditentukan, yaitu p95 di bawah 300 ms dan failed requests di bawah 1%.
 
-Penambahan backend replica belum menunjukkan peningkatan throughput yang signifikan pada skenario pengujian ini.
-
-Hal tersebut menunjukkan bahwa pada beban dan lingkungan pengujian yang digunakan, satu backend sudah mampu menangani request dengan baik. Penambahan replica tetap membuktikan kemampuan horizontal scaling, tetapi tidak dapat disimpulkan meningkatkan throughput berdasarkan hasil pengujian ini.
-
-Hasil pengujian dapat dipengaruhi oleh keterbatasan lingkungan lokal, konfigurasi generator beban, dan karakteristik request yang digunakan.
+Hasil ini menunjukkan bahwa aplikasi mampu melayani beban pengujian dengan stabil pada kedua konfigurasi. Penambahan replika backend mendemonstrasikan kemampuan horizontal scaling, meskipun peningkatan performa belum terlihat pada beban pengujian tersebut.
 
 ---
 
