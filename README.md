@@ -881,3 +881,4 @@ main
 </p>
 
 ---
+<!-- CI/CD deployment demonstration -->
