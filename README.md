@@ -1,3 +1,15 @@
+## Kelompook E
+
+**Topik:** Nomor 7 — Advisory / Penjadwalan Bimbingan Tugas Akhir
+
+| No. | Nama Anggota | NIM |
+|---|---|---|---|
+| 1 |  Rusda Ulva | 101012300162 |
+| 2 | Eirene Kezia | 101012300168 |
+| 3 | Muhamad Malik Hasbiya | 101012300387 |
+
+
+
 # Advisory — Penjadwalan Bimbingan Tugas Akhir
 
 Aplikasi berbasis web untuk pengajuan jadwal konsultasi Tugas Akhir, pengelolaan persetujuan dosen, dan pencatatan umpan balik revisi. Proyek ini dikembangkan untuk memenuhi Tugas Besar UAS Cloud Computing & Containerization dengan topik nomor 7.
@@ -856,13 +868,3 @@ main
 </p>
 
 ---
-
-## 17. Identitas Kelompok
-
-**Topik:** Nomor 7 — Advisory / Penjadwalan Bimbingan Tugas Akhir
-
-| No. | Nama Anggota | NIM | Tanggung Jawab |
-|---|---|---|---|
-| 1 |  Rusda Ulva | 101012300162 | - |
-| 2 | Eirene Kezia | 101012300168 | - |
-| 3 | Muhamad Malik Hasbiya | 101012300387 | - |
