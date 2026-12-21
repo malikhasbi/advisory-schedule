@@ -6,8 +6,8 @@
 
 | No. | Nama Anggota | NIM | Tanggung Jawab |
 |---|---|---|---|
-| 1 | Rusda Ulva | 101012300162 | Pengembangan antarmuka menggunakan HTML, CSS, dan JavaScript serta integrasi dengan REST API. |
-| 2 | Eirene Kezia | 101012300168 | Pengembangan REST API menggunakan Flask, autentikasi, pengelolaan data bimbingan, dan database SQLite. |
+| 1 | Eirene Kezia | 101012300168 | Pengembangan antarmuka menggunakan HTML, CSS, dan JavaScript serta integrasi dengan REST API. |
+| 2 | Rusda Ulva | 101012300162 | Pengembangan REST API menggunakan Flask, autentikasi, pengelolaan data bimbingan, dan database SQLite. |
 | 3 | Muhamad Malik Hasbiya | 101012300387| Konfigurasi Docker Compose, Nginx load balancing, networking, persistent volume, load testing k6, dan CI/CD menggunakan Jenkins. |
 
 
