@@ -875,10 +875,13 @@ main
 ## 16. Video Demo
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1a9CtB9AKdR1WZDpNdGS66lZc5pHQhOmo/view?usp=sharing" target="_blank">
-    <img src="image/image.png" alt="Tonton Video Demo" width="500" />
+  <img src="assets/screenshot.png" width="48%" alt="Tangkapan Layar" />
+  &nbsp;
+  <a href="https://youtu.be/Ih_HVTX4ss0" target="_blank">
+    <img src="image/thumb.png" width="48%" alt="Video Demo" />
   </a>
 </p>
+
 
 ---
 <!-- CI/CD deployment demonstration -->
