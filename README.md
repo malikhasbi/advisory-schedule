@@ -4,11 +4,11 @@
 
 ## Pembagian Peran Anggota Kelompok
 
-| No. | Nama Anggota | NIM | Peran | Tanggung Jawab |
-|---|---|---|---|---|
-| 1 | Rusda Ulva | 101012300162 | Frontend Developer | Pengembangan antarmuka menggunakan HTML, CSS, dan JavaScript serta integrasi dengan REST API. |
-| 2 | Eirene Kezia | 101012300168 | Backend Developer | Pengembangan REST API menggunakan Flask, autentikasi, pengelolaan data bimbingan, dan database SQLite. |
-| 3 | Muhamad Malik Hasbiya | 101012300387 | Cloud Infrastructure & DevOps Engineer | Konfigurasi Docker Compose, Nginx load balancing, networking, persistent volume, load testing k6, dan CI/CD menggunakan Jenkins. |
+| No. | Nama Anggota | NIM | Tanggung Jawab |
+|---|---|---|---|
+| 1 | Rusda Ulva | 101012300162 | Pengembangan antarmuka menggunakan HTML, CSS, dan JavaScript serta integrasi dengan REST API. |
+| 2 | Eirene Kezia | 101012300168 | Pengembangan REST API menggunakan Flask, autentikasi, pengelolaan data bimbingan, dan database SQLite. |
+| 3 | Muhamad Malik Hasbiya | 101012300387| Konfigurasi Docker Compose, Nginx load balancing, networking, persistent volume, load testing k6, dan CI/CD menggunakan Jenkins. |
 
 
 # Advisory — Penjadwalan Bimbingan Tugas Akhir
