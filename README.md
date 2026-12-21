@@ -3,7 +3,7 @@
 **Topik:** Nomor 7 — Advisory / Penjadwalan Bimbingan Tugas Akhir
 
 | No. | Nama Anggota | NIM |
-|---|---|---|---|
+|---|---|---|
 | 1 |  Rusda Ulva | 101012300162 |
 | 2 | Eirene Kezia | 101012300168 |
 | 3 | Muhamad Malik Hasbiya | 101012300387 |
