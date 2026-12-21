@@ -875,13 +875,10 @@ main
 ## 16. Video Demo
 
 <p align="center">
-  <img src="assets/screenshot.png" width="48%" alt="Tangkapan Layar" />
-  &nbsp;
-  <a href="https://youtu.be/Ih_HVTX4ss0" target="_blank">
-    <img src="image/thumb.png" width="48%" alt="Video Demo" />
+  <a href="https://youtu.be/Ih_HVTX4ss0">
+    <img src="image/thumb.png" alt="Video Demo" width="600" />
   </a>
 </p>
-
 
 ---
 <!-- CI/CD deployment demonstration -->
