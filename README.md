@@ -557,10 +557,6 @@ Seluruh 19 unit test berhasil dijalankan tanpa kegagalan.
 
 Pengujian performa dilakukan menggunakan Grafana k6 untuk membandingkan konfigurasi satu backend dan dua backend replica.
 
-<p align="center">
-  <img src="image/k6_test.png" alt="stress test" width="400" />
-</p>
-
 File pengujian:
 
 ```text
